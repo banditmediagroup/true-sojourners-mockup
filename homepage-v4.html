@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Sojourners — Homepage V4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Ms+Madi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine-950:#071E1E;--pine-900:#0B2B2B;--pine-800:#0F3A39;--pine-700:#164A48;--pine-600:#1F5D5A;
+    --emerald-700:#14503F;--emerald-600:#1A6450;--emerald-500:#217A61;--emerald-300:#7DC4A6;--emerald-100:#DCEFE5;
+    --parchment-50:#FBF8F2;--parchment-100:#F5EFE4;--parchment-200:#EDE4D3;--parchment-300:#E1D4BC;
+    --sand-400:#CDB497;--sand-500:#B8987A;--sand-600:#9C7B5E;--clay-700:#7A5A40;
+    --ink-900:#1A2321;--ink-700:#3A4643;--ink-500:#5E6A66;--ink-300:#9BA39F;--white:#FFFFFF;
+    --sunrise-400:#E0B25A;--sunrise-600:#C48E2E;
+    --heritage-blue:#0B5CAB;--heritage-green:#13A24B;
+    --ts-blue-950:#062043;--ts-blue-900:#0A3A6B;--ts-blue-800:#0B4D8E;--ts-blue-700:#0B5CAB;--ts-blue-500:#2E7BC8;--ts-blue-300:#8AB4DD;--ts-blue-100:#D7E6F4;--ts-blue-50:#EFF5FB;
+
+    --surface-page:var(--parchment-100);
+    --surface-raised:var(--parchment-50);
+    --surface-sunken:var(--parchment-200);
+    --surface-card:var(--white);
+    --surface-inverse:var(--pine-900);
+    --surface-blue:var(--ts-blue-50);
+    --surface-blue-deep:var(--ts-blue-900);
+
+    --text-body:var(--ink-700);
+    --text-strong:var(--ink-900);
+    --text-muted:var(--ink-500);
+    --text-inverse:var(--parchment-50);
+    --text-inverse-muted:#C9D3CF;
+    --text-accent:var(--emerald-600);
+    --text-eyebrow:var(--ts-blue-700);
+    --text-eyebrow-inverse:var(--ts-blue-300);
+    --accent-blue:var(--ts-blue-700);
+    --action-primary:var(--emerald-600);
+    --action-primary-hover:var(--emerald-700);
+    --action-blue:var(--ts-blue-700);
+    --action-blue-hover:var(--ts-blue-800);
+    --border-subtle:rgba(26,35,33,.12);
+    --border-strong:rgba(26,35,33,.28);
+    --border-inverse:rgba(251,248,242,.55);
+
+    --font-display:'Marcellus','Cormorant Garamond',Georgia,serif;
+    --font-body:'Montserrat','Helvetica Neue',Arial,sans-serif;
+    --font-script:'Ms Madi','Brush Script MT',cursive;
+    --fs-eyebrow:12px;
+    --tracking-eyebrow:.22em;
+    --container-max:1240px;
+    --container-pad:48px;
+    --radius-md:8px;
+    --radius-pill:999px;
+    --shadow-float:0 18px 40px -18px rgba(7,30,30,.55);
+    --shadow-card:0 2px 4px rgba(26,35,33,.08),0 14px 28px -14px rgba(26,35,33,.3);
+    --grain:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%200%200%200%200%20.22%200%200%200%200%20.14%200%200%200%20.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E');
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--text-body);background:var(--surface-page);font-size:16px;line-height:1.6;overflow-x:clip}
+  a{color:var(--text-accent);text-decoration:none}
+  a:hover{color:var(--action-primary-hover)}
+  img{max-width:100%;display:block}
+
+  .container{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad)}
+  .eyebrow{font-size:var(--fs-eyebrow);font-weight:600;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-eyebrow);display:inline-block}
+  .eyebrow.inv{color:var(--text-eyebrow-inverse)}
+  .display{font-family:var(--font-display);font-weight:400;line-height:1.05;color:var(--text-strong);letter-spacing:-.005em}
+  .heading{font-family:var(--font-display);font-weight:400;line-height:1.15;color:var(--text-strong)}
+  .script{font-family:var(--font-script);line-height:1;color:var(--text-strong);font-size:44px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;line-height:1;border:1px solid transparent;cursor:pointer;transition:background 200ms ease,color 200ms ease,border-color 200ms ease,transform 150ms ease;text-decoration:none;font-family:var(--font-body)}
+  .btn svg{width:14px;height:14px;transition:transform 200ms ease}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn.primary{background:var(--action-primary);color:#fff;border-color:var(--action-primary)}
+  .btn.primary:hover{background:var(--action-primary-hover);color:#fff}
+  .btn.blue{background:var(--action-blue);color:#fff;border-color:var(--action-blue)}
+  .btn.blue:hover{background:var(--action-blue-hover);color:#fff}
+  .btn.ghost{background:transparent;color:var(--text-strong);border-color:var(--border-strong)}
+  .btn.ghost:hover{background:var(--text-strong);color:#fff}
+  .btn.inverse{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn.inverse:hover{background:#fff;color:var(--text-strong);border-color:#fff}
+  .btn.soft{background:var(--sunrise-400);color:var(--ink-900);border-color:var(--sunrise-400)}
+  .btn.soft:hover{background:var(--sunrise-600);color:#fff;border-color:var(--sunrise-600)}
+  .btn.sm{padding:10px 16px;font-size:12px}
+  .btn.link{background:transparent;border:none;padding:0;color:var(--text-accent);font-weight:600;font-size:13px;letter-spacing:.08em}
+  .btn.link:hover{color:var(--action-primary-hover)}
+
+  /* Header */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle);transition:background 200ms ease,box-shadow 200ms ease}
+  .site-header .inner{display:flex;align-items:center;gap:16px;height:76px;padding:0 var(--container-pad);max-width:var(--container-max);margin:0 auto}
+  .logo{display:flex;align-items:center;gap:0;text-decoration:none;flex:0 1 auto;min-width:0;overflow:hidden}
+  .logo img{height:52px;width:auto;display:block;max-width:100%}
+  .primary-nav{display:flex;gap:28px;margin-left:auto;align-items:center;flex:0 0 auto}
+  .primary-nav a{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-900);padding:6px 0;border-bottom:2px solid transparent;transition:border-color 200ms ease,color 200ms ease}
+  .primary-nav a:hover{border-bottom-color:var(--ts-blue-700);color:var(--ts-blue-700)}
+  .header-give{display:inline-flex;flex:0 0 auto}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;padding:0;margin-left:0;flex:0 0 auto}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ink-900);position:relative;transition:transform 200ms ease,opacity 200ms ease}
+  .hamburger span::before,.hamburger span::after{content:'';position:absolute;left:0;width:22px;height:2px;background:var(--ink-900);transition:transform 200ms ease}
+  .hamburger span::before{top:-7px}
+  .hamburger span::after{top:7px}
+  .hamburger[aria-expanded="true"] span{background:transparent}
+  .hamburger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+  .hamburger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+  .mobile-nav{position:fixed;top:76px;left:0;right:0;background:var(--surface-raised);border-bottom:1px solid var(--border-subtle);box-shadow:0 8px 24px -16px rgba(7,30,30,.3);transform:translateY(-120%);transition:transform 260ms ease;z-index:49}
+  .mobile-nav.open{transform:translateY(0)}
+  .mobile-nav ul{list-style:none;padding:12px var(--container-pad) 24px;display:flex;flex-direction:column;gap:2px}
+  .mobile-nav a{display:block;padding:16px 0;font-family:var(--font-body);font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--ink-900);border-bottom:1px solid var(--border-subtle)}
+  .mobile-nav a:hover{color:var(--ts-blue-700)}
+
+  /* Hero */
+  .hero{position:relative;min-height:780px;color:#fff;overflow:hidden;background:url('assets/imagery/hero-nepal-sunrise.jpg') center 60%/cover;margin-top:76px;display:flex;align-items:center;padding:120px 0 140px}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,32,67,.85) 0%,rgba(11,43,43,.55) 55%,rgba(11,43,43,0) 100%)}
+  .hero .container{position:relative;z-index:1}
+  .hero-wrap{max-width:620px;display:flex;flex-direction:column;gap:22px}
+  .hero .eyebrow{color:var(--ts-blue-300)}
+  .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,8vw,80px);line-height:1.02;text-wrap:balance;color:#fff}
+  .hero-sub{font-size:19px;line-height:1.55;color:var(--parchment-100);text-wrap:pretty;max-width:520px}
+  .hero-actions{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+  .hero-tag{position:absolute;right:48px;bottom:40px;text-align:right;font:600 11px/1.6 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:#fff;z-index:1}
+
+  /* Shared section */
+  section{position:relative}
+  .section-pad{padding:112px 0}
+  .section-pad-md{padding:88px 0}
+
+  .section-head{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-bottom:48px}
+  .section-head .sh-left{max-width:640px;display:flex;flex-direction:column;gap:14px}
+  .section-head h2{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5.2vw,52px);line-height:1.05;color:var(--text-strong);text-wrap:balance}
+  .section-head .sh-body{font-size:16px;line-height:1.65;color:var(--text-body);max-width:600px}
+  .section-head.inv h2{color:var(--text-inverse)}
+  .section-head.inv .sh-body{color:var(--text-inverse-muted)}
+
+  /* Areas of Impact */
+  .areas{background:var(--grain) var(--surface-sunken)}
+  .area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+  .area-card{position:relative;min-height:400px;border-radius:var(--radius-md);overflow:hidden;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 26px;box-shadow:var(--shadow-card);isolation:isolate;transition:transform 260ms ease}
+  .area-card:hover{transform:translateY(-4px)}
+  .area-card .photo{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 400ms ease;z-index:-2}
+  .area-card:hover .photo{transform:scale(1.04)}
+  .area-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,43,43,0) 35%,rgba(6,32,67,.92) 100%);z-index:-1}
+  .area-card .icon{width:40px;height:40px;background:rgba(255,255,255,.12);border-radius:50%;display:grid;place-items:center;margin-bottom:auto}
+  .area-card .icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.5}
+  .area-card h3{font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.15;margin-top:18px}
+  .area-card p{font-size:13px;line-height:1.55;color:var(--parchment-200);margin-top:8px}
+
+  /* Global Impact */
+  .global{background:var(--surface-blue-deep);color:#fff;overflow:hidden}
+  .global .section-head h2{color:#fff}
+  .global .section-head .sh-body{color:var(--text-inverse-muted)}
+  .global-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:56px;align-items:flex-start}
+  .places-list{display:flex;flex-direction:column;gap:0;margin-top:24px}
+  .place{display:grid;grid-template-columns:14px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-top:1px solid rgba(251,248,242,.14);text-align:left;cursor:pointer;background:none;border-left:none;border-right:none;border-bottom:none;color:inherit;font-family:inherit;transition:padding 200ms ease}
+  .place:hover{padding-left:12px}
+  .place:last-child{border-bottom:1px solid rgba(251,248,242,.14)}
+  .place .dot{width:11px;height:11px;border-radius:50%;background:var(--emerald-300);box-shadow:0 0 0 4px rgba(125,196,166,.18)}
+  .place .label{display:flex;flex-direction:column;gap:4px}
+  .place .label .title{font-family:var(--font-display);font-size:24px;line-height:1.15;color:#fff}
+  .place .label .place-sub{font-size:12px;letter-spacing:.08em;color:var(--text-inverse-muted);text-transform:uppercase}
+  .place .arrow{font:600 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--emerald-300);opacity:.55;transition:opacity 200ms ease,transform 200ms ease}
+  .place:hover .arrow{opacity:1;transform:translateX(4px)}
+  .other-work{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+  .other-work .eyebrow{color:var(--ts-blue-300)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:8px 14px;border-radius:999px;border:1px solid rgba(251,248,242,.3);background:rgba(251,248,242,.05);color:#fff;font:500 12px/1 var(--font-body);letter-spacing:.06em;cursor:pointer;transition:background 200ms ease,color 200ms ease,border-color 200ms ease}
+  .chip:hover{background:var(--parchment-50);color:var(--pine-900);border-color:var(--parchment-50)}
+
+  .globe-panel{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .globe-mock{width:100%;max-width:560px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.15),rgba(10,58,107,.0) 50%),radial-gradient(circle at center,var(--ts-blue-800),var(--ts-blue-950));position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .globe-mock img{width:88%;opacity:.95}
+  .globe-legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font:500 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-inverse-muted)}
+  .globe-legend span{display:inline-flex;gap:8px;align-items:center}
+  .globe-legend .l-dot{width:9px;height:9px;border-radius:50%;background:var(--emerald-300)}
+  .globe-legend .l-ring{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ts-blue-300)}
+
+  /* BERP — our model */
+  .model{background:var(--surface-blue)}
+  .model .section-head h2{color:var(--ts-blue-900)}
+  .model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
+  .model-card{background:#fff;border-radius:var(--radius-md);padding:32px 26px;display:flex;flex-direction:column;gap:12px;border-left:3px solid var(--ts-blue-700);box-shadow:var(--shadow-card);transition:transform 200ms ease}
+  .model-card:hover{transform:translateY(-3px)}
+  .model-card .num{font-family:var(--font-display);font-size:15px;color:var(--ts-blue-700);letter-spacing:.14em}
+  .model-card h3{font-family:var(--font-display);font-size:30px;line-height:1.1;color:var(--text-strong)}
+  .model-card p{font-size:14px;line-height:1.6;color:var(--text-body)}
+
+  /* Our Story / Timeline */
+  .story{background:var(--grain) var(--surface-sunken)}
+  .story-row{display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start}
+  .story-intro{flex:1 1 320px;display:flex;flex-direction:column;gap:18px;max-width:420px}
+  .story-intro h2{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--text-strong);text-wrap:balance}
+  .story-intro p{font-size:15px;line-height:1.65}
+  .timeline-wrap{flex:2 1 500px;min-width:0;overflow-x:auto;padding-bottom:12px}
+  .timeline{position:relative;min-width:720px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-top:8px}
+  .timeline::before{content:'';position:absolute;left:5px;top:34px;right:5px;height:1px;background:var(--sand-500)}
+  .timeline::after{content:'';position:absolute;left:5px;top:33px;height:3px;border-radius:2px;background:var(--ts-blue-700);width:72%}
+  .tl-item{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .tl-year{font:700 12px/16px var(--font-body);letter-spacing:.04em;color:var(--sand-600)}
+  .tl-item.active .tl-year{color:var(--ts-blue-700)}
+  .tl-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--sand-500);background:var(--parchment-50)}
+  .tl-item.active .tl-dot{background:var(--ts-blue-700);border-color:var(--ts-blue-700);box-shadow:0 0 0 4px var(--ts-blue-100)}
+  .tl-label{font-size:11px;line-height:1.45;color:var(--text-body);text-wrap:pretty}
+
+  /* People */
+  .people{position:relative;min-height:520px;background:url('assets/imagery/india-girls-futbol.jpg') center 42%/cover;display:flex;align-items:center;color:#fff}
+  .people::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,32,67,.88) 0%,rgba(11,43,43,.4) 60%,rgba(11,43,43,0) 100%)}
+  .people .container{position:relative;z-index:1;padding-top:72px;padding-bottom:72px}
+  .people .wrap{max-width:400px;display:flex;flex-direction:column;gap:18px}
+  .people h2{font-family:var(--font-display);font-weight:400;font-size:38px;line-height:1.08;text-transform:uppercase;letter-spacing:.02em}
+  .people p{font-size:14px;line-height:1.6;color:var(--text-inverse-muted)}
+
+  /* Giving */
+  .give{background:var(--surface-page)}
+  .give-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:56px;align-items:center}
+  .give-main{display:flex;flex-direction:column;gap:28px}
+  .give-main h2{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--text-strong)}
+  .give-main p.lede{font-size:17px;line-height:1.55;color:var(--text-body);max-width:520px}
+  .give-primary{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .give-primary .btn{padding:18px 30px;font-size:15px}
+  .give-primary .by{font-size:13px;color:var(--text-muted)}
+  .give-other{margin-top:8px;display:flex;flex-direction:column;gap:10px;padding-top:28px;border-top:1px solid var(--border-subtle);max-width:520px}
+  .give-other .eyebrow{color:var(--text-muted)}
+  .give-other ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .give-other li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;color:var(--text-strong);border-bottom:1px solid var(--border-subtle)}
+  .give-other li:last-child{border-bottom:none}
+  .give-other li svg{width:18px;height:18px;flex:none;stroke:var(--ts-blue-700);fill:none;stroke-width:1.5}
+  .give-aside{background:var(--surface-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow-card)}
+  .give-aside h3{font-family:var(--font-display);font-size:22px;color:var(--text-strong);font-weight:400}
+  .give-aside p{font-size:14px;color:var(--text-body);line-height:1.6}
+
+  /* FAQ */
+  .faq{background:var(--surface-page)}
+  .faq-head{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+  .faq-head .fh-left{max-width:640px;display:flex;flex-direction:column;gap:14px}
+  .faq-head h2{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.1;color:var(--text-strong)}
+  .faq-list{display:grid;gap:12px}
+  .faq-item{background:var(--surface-card);border:1px solid var(--border-subtle);border-left:3px solid var(--ts-blue-700);border-radius:var(--radius-md);padding:0;overflow:hidden}
+  .faq-summary{cursor:pointer;font-family:var(--font-display);font-weight:400;font-size:20px;color:var(--text-strong);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px;background:transparent;border:none;width:100%;text-align:left}
+  .faq-summary::-webkit-details-marker{display:none}
+  .faq-summary .plus{color:var(--ts-blue-700);font-size:28px;line-height:1;transition:transform 200ms ease}
+  .faq-item[open] .faq-summary .plus{transform:rotate(45deg)}
+  .faq-body{padding:0 24px 20px;font-size:15px;line-height:1.65;color:var(--text-body)}
+
+  /* Newsletter */
+  .news{background:var(--grain) var(--surface-sunken)}
+  .news-row{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center}
+  .news-left{flex:1 1 380px;display:flex;flex-direction:column;gap:12px}
+  .news-left h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--text-strong)}
+  .news-left p{font-size:15px;color:var(--text-body)}
+  .news-form{flex:1 1 360px;display:flex;gap:10px;max-width:520px;flex-wrap:wrap}
+  .news-form input{flex:1 1 220px;padding:14px 18px;border-radius:999px;border:1px solid var(--border-strong);background:#fff;font-family:inherit;font-size:14px;min-width:0}
+  .news-form input:focus{outline:2px solid var(--ts-blue-700);outline-offset:2px}
+
+  /* Footer */
+  footer{background:var(--pine-950);color:var(--text-inverse-muted);padding:60px 0 30px}
+  footer .foot-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(251,248,242,.14)}
+  footer h4{font-family:var(--font-display);font-weight:400;font-size:16px;color:#fff;margin-bottom:12px;letter-spacing:.04em}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  footer a{color:var(--text-inverse-muted);font-size:13px}
+  footer a:hover{color:#fff}
+  footer .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:12px;letter-spacing:.06em;flex-wrap:wrap;gap:16px}
+  footer .foot-brand{display:flex;flex-direction:column;gap:12px}
+  footer .foot-brand img{height:44px;width:auto;filter:brightness(0) invert(1)}
+  footer .foot-brand p{font-size:13px;line-height:1.6;max-width:260px}
+
+  /* Responsive */
+  @media (max-width: 960px){
+    :root{--container-pad:28px}
+    .section-pad{padding:80px 0}
+    .section-pad-md{padding:64px 0}
+    .section-head{margin-bottom:36px}
+    .primary-nav{display:none}
+    .hamburger{display:inline-flex}
+    .header-give{margin-left:auto}
+    .logo img{height:44px}
+    .hero{min-height:620px;padding:80px 0 100px}
+    .hero-wrap{max-width:520px}
+    .hero-tag{display:none}
+    .global-grid{gap:40px}
+    .globe-panel{order:-1}
+    .globe-mock{max-width:340px}
+    .story-row{gap:32px}
+    .give-grid{gap:36px}
+    .give-aside{padding:24px}
+    .people h2{font-size:30px}
+    .faq-summary{font-size:17px;padding:16px 18px}
+    .faq-body{padding:0 18px 18px;font-size:14px}
+    .area-card{min-height:340px;padding:24px 22px}
+  }
+
+  @media (max-width: 560px){
+    :root{--container-pad:16px}
+    .site-header .inner{height:64px;gap:10px}
+    .logo img{height:36px}
+    .mobile-nav{top:64px}
+    .hero{margin-top:64px}
+    .header-give .btn.sm{padding:8px 14px;font-size:11px;letter-spacing:.06em}
+    .header-give .btn.sm svg{display:none}
+    .hamburger{width:36px;height:36px}
+    .hero h1{font-size:40px}
+    .hero-sub{font-size:16px}
+    .area-card{min-height:320px}
+    .people{min-height:440px}
+    .give-primary .btn{padding:14px 20px;font-size:14px}
+    .give-primary{flex-direction:column;align-items:flex-start;gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="#top" class="logo" aria-label="True Sojourners — home">
+      <img src="assets/logo/TSlogo1.jpeg" alt="True Sojourners">
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#story">Our Story</a>
+      <a href="#areas">Our Work</a>
+      <a href="#involved">Get Involved</a>
+    </nav>
+    <div class="header-give">
+      <a href="#give" class="btn primary sm">Give
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false" id="hamburger"><span></span></button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <ul>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#areas">Our Work</a></li>
+    <li><a href="#global-impact">Global Impact</a></li>
+    <li><a href="#involved">Get Involved</a></li>
+    <li><a href="#give">Give</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="container">
+      <div class="hero-wrap">
+        <span class="eyebrow">Rooted in Faith. Built on Relationships.</span>
+        <h1>Blessing and Empowering.</h1>
+        <p class="hero-sub">Tangible expressions of love in strategic places — alongside trusted local leaders in the Middle East, South Asia, and Africa.</p>
+        <div class="hero-actions">
+          <a href="#give" class="btn soft">Give Now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#areas" class="btn inverse">Explore Our Work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <span class="hero-tag">Blessing &middot; Empowering &middot; Risking &middot; Partnering</span>
+  </section>
+
+  <!-- AREAS OF IMPACT -->
+  <section id="areas" class="areas section-pad" aria-label="Our Areas of Impact">
+    <div class="container">
+      <div class="section-head">
+        <div class="sh-left">
+          <span class="eyebrow">Our Areas of Impact</span>
+          <h2>Tangible expressions of love.</h2>
+          <p class="sh-body">Four integrated solutions, pursued alongside trusted local leaders — because lasting change happens when healthcare, education, livelihood, and dignity move together.</p>
+        </div>
+        <a href="#areas" class="btn link">Explore our work  →</a>
+      </div>
+      <div class="area-grid">
+        <article class="area-card">
+          <div class="photo" style="background-image:url('assets/imagery/kanad-hospital-front.jpg')"></div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div>
+          <h3>Healthcare</h3>
+          <p>Hospitals and clinics serving everyone who walks through the door — regardless of background, belief, or ability to pay.</p>
+        </article>
+        <article class="area-card">
+          <div class="photo" style="background-image:url('assets/imagery/nepal-classroom.jpg')"></div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+          <h3>Education</h3>
+          <p>Schools that form character, skills, and faith — giving the next generation a real path forward.</p>
+        </article>
+        <article class="area-card">
+          <div class="photo" style="background-image:url('assets/imagery/african-cattle-farmer.jpg')"></div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/></svg></div>
+          <h3>Economic Empowerment</h3>
+          <p>Livelihoods, enterprises, and skills training that build families who can stand on their own.</p>
+        </article>
+        <article class="area-card">
+          <div class="photo" style="background-image:url('assets/imagery/india-girls-futbol.jpg')"></div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3>Vulnerable Population Support</h3>
+          <p>Walking with migrants, refugees, displaced families, and survivors of trafficking — dignity restored, hope rebuilt.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL IMPACT -->
+  <section id="global-impact" class="global section-pad" aria-label="Global Impact">
+    <div class="container">
+      <div class="section-head inv">
+        <div class="sh-left">
+          <span class="eyebrow inv">Global Impact</span>
+          <h2>To the ends of the earth.</h2>
+          <p class="sh-body">Strategic investment in strategic places — more than ten countries across the Middle East, South Asia, and Africa. Some of the most meaningful work happens in places we can't name publicly.</p>
+        </div>
+      </div>
+      <div class="global-grid">
+        <div>
+          <span class="eyebrow inv">Current Projects</span>
+          <div class="places-list">
+            <button class="place">
+              <span class="dot"></span>
+              <span class="label">
+                <span class="title">Kanad Hospital</span>
+                <span class="place-sub">Al Ain, UAE · Healthcare</span>
+              </span>
+              <span class="arrow">View →</span>
+            </button>
+            <button class="place">
+              <span class="dot"></span>
+              <span class="label">
+                <span class="title">Tikapur Academy</span>
+                <span class="place-sub">Nepal · Education</span>
+              </span>
+              <span class="arrow">View →</span>
+            </button>
+            <button class="place">
+              <span class="dot"></span>
+              <span class="label">
+                <span class="title">New Hope Residential</span>
+                <span class="place-sub">India · Education &amp; Care</span>
+              </span>
+              <span class="arrow">View →</span>
+            </button>
+            <button class="place">
+              <span class="dot"></span>
+              <span class="label">
+                <span class="title">Malawi Initiative</span>
+                <span class="place-sub">Malawi · Education</span>
+              </span>
+              <span class="arrow">View →</span>
+            </button>
+          </div>
+          <div class="other-work">
+            <span class="eyebrow inv">Other Areas of Impact</span>
+            <div class="chips">
+              <button class="chip">Middle East</button>
+              <button class="chip">Comoros</button>
+              <button class="chip">Uganda</button>
+              <button class="chip">Partner Networks</button>
+              <button class="chip">Unnamed Projects</button>
+            </div>
+          </div>
+        </div>
+        <div class="globe-panel">
+          <div class="globe-mock" aria-hidden="true">
+            <img src="assets/logo/TSglobe.jpeg" alt="">
+          </div>
+          <div class="globe-legend">
+            <span><span class="l-dot"></span>Current projects</span>
+            <span><span class="l-ring"></span>Other areas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL — BERP -->
+  <section id="model" class="model section-pad" aria-label="Our model">
+    <div class="container">
+      <div class="section-head">
+        <div class="sh-left">
+          <span class="eyebrow">Our Model</span>
+          <h2>Blessing. Empowering. Risking. Partnering.</h2>
+          <p class="sh-body">Four practices, worked out in every place we serve. This is how we actually do the work.</p>
+        </div>
+      </div>
+      <div class="model-grid">
+        <div class="model-card">
+          <span class="num">01</span>
+          <h3>Blessing</h3>
+          <p>Honoring the dignity of every person we meet — serving freely, without expectation of return, in hospitals, schools, and homes.</p>
+        </div>
+        <div class="model-card">
+          <span class="num">02</span>
+          <h3>Empowering</h3>
+          <p>Backing local leaders with the people, resources, and training they need to build what their communities actually need.</p>
+        </div>
+        <div class="model-card">
+          <span class="num">03</span>
+          <h3>Risking</h3>
+          <p>Going to the hardest places — frontier regions where Christian nonprofits rarely work — and staying long enough to matter.</p>
+        </div>
+        <div class="model-card">
+          <span class="num">04</span>
+          <h3>Partnering</h3>
+          <p>Decades-long friendships with hospitals, schools, and churches on the ground. We don't parachute in. We stay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section id="story" class="story section-pad" aria-label="Our Story">
+    <div class="container">
+      <div class="story-row">
+        <div class="story-intro">
+          <span class="eyebrow">Our Story</span>
+          <h2>Rooted in faith. Built on relationships.</h2>
+          <p>For decades, God has opened unexpected doors. Each chapter grew from a relationship, a risk worth taking, and a willingness to go where others might not.</p>
+          <div style="display:flex"><a href="#story" class="btn link">Explore our full story  →</a></div>
+        </div>
+        <div class="timeline-wrap">
+          <div class="timeline">
+            <div class="tl-item"><span class="tl-year">1980s</span><span class="tl-dot"></span><span class="tl-label">Friendships formed in the Middle East; the first seeds of long-term partnership.</span></div>
+            <div class="tl-item"><span class="tl-year">1998</span><span class="tl-dot"></span><span class="tl-label">Kanad Hospital era begins — serving all who come through the doors.</span></div>
+            <div class="tl-item"><span class="tl-year">2008</span><span class="tl-dot"></span><span class="tl-label">Education work takes root in Nepal.</span></div>
+            <div class="tl-item active"><span class="tl-year">2015</span><span class="tl-dot"></span><span class="tl-label">True Sojourners is formally established.</span></div>
+            <div class="tl-item"><span class="tl-year">2019</span><span class="tl-dot"></span><span class="tl-label">India partnerships deepen; new residential campus opens.</span></div>
+            <div class="tl-item"><span class="tl-year">2023</span><span class="tl-dot"></span><span class="tl-label">Malawi initiative launches alongside trusted local leaders.</span></div>
+            <div class="tl-item"><span class="tl-year">Today</span><span class="tl-dot"></span><span class="tl-label">Ten+ countries. One model. Still following the friendships.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEOPLE -->
+  <section class="people" aria-label="Our team">
+    <div class="container">
+      <div class="wrap">
+        <span class="eyebrow inv">Our Team</span>
+        <h2>A small team.<br>An outsized reach.</h2>
+        <p>Our founders, U.S. staff, and board connect significant resources, people, and relationships to locally led work around the world.</p>
+        <div style="display:flex"><a href="#" class="btn inverse sm">Meet our team
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING -->
+  <section id="give" class="give section-pad" aria-label="Give">
+    <div class="container">
+      <div class="give-grid">
+        <div class="give-main">
+          <span class="eyebrow">Give</span>
+          <h2>The simplest way to help is a gift.</h2>
+          <p class="lede">Most of our partners give cash — one-time or monthly. It goes directly to the active work: a hospital that sees 250,000+ patients a year, schools that serve 1,300+ students, new work in Malawi.</p>
+          <div class="give-primary">
+            <a href="#" class="btn primary">Give Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="by">Secure · Tax-deductible · One-time or monthly</span>
+          </div>
+          <div class="give-other">
+            <span class="eyebrow">Other ways to give</span>
+            <ul>
+              <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Check by mail</li>
+              <li><svg viewBox="0 0 24 24"><path d="M3 3h18v4H3zM3 11h18v10H3z"/></svg>Stock or DAF transfer</li>
+              <li><svg viewBox="0 0 24 24"><path d="M12 2v20M5 12h14"/></svg>Estate &amp; planned giving</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Larger &amp; non-cash gifts — talk to our team</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="give-aside">
+          <span class="eyebrow">Prefer a conversation?</span>
+          <h3>We'll walk with you personally.</h3>
+          <p>For gifts of stock, property, business interests, or anything out of the ordinary — our team will take the time to make it simple. No pressure, no script.</p>
+          <div style="display:flex"><a href="#" class="btn blue sm">Start a conversation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="involved" class="faq section-pad" aria-label="FAQ">
+    <div class="container">
+      <div class="faq-head">
+        <div class="fh-left">
+          <span class="eyebrow">Questions, answered</span>
+          <h2>What people usually ask.</h2>
+        </div>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <details class="faq-item">
+          <summary class="faq-summary"><span>Who is True Sojourners?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">A faith-driven community investing strategically in healthcare, education, and economic empowerment alongside trusted local leaders in the Middle East, South Asia, and Africa. Our work is a tangible expression of love.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-summary"><span>Where do you work?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">Strategic investment in strategic places. Active projects in the United Arab Emirates (Kanad Hospital), Nepal, India, and Malawi — with historic work in Comoros, Uganda, and ongoing relationships across the Middle East.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-summary"><span>What do you focus on?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">Four pillars: healthcare, education, economic empowerment, and support for vulnerable populations — migrants, refugees, displaced families, and survivors of human trafficking.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-summary"><span>Are you a faith-based organization?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">Yes. Our work is motivated by faith and love for the people we serve — honoring the dignity of every person, regardless of background, belief, or ability to pay. Integrity, excellence, and lasting partnership guide how we operate.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-summary"><span>How is my donation used?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">Directly. Gifts fund our active projects — a hospital that sees 250,000+ patients a year, schools that serve 1,300+ students in Nepal and 320+ in India, and new work in Malawi. You can give to the general fund or restrict a gift to a specific project.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-summary"><span>How can I get involved beyond giving?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">Pray for the people and communities we serve. Partner with us as a church, business, or foundation. Healthcare professionals can explore careers at Kanad Hospital. Email us and we'll point you in the right direction.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="news section-pad-md" aria-label="Newsletter">
+    <div class="container">
+      <div class="news-row">
+        <div class="news-left">
+          <span class="eyebrow">Stay connected</span>
+          <h2>Come and see what God has done.</h2>
+          <p>Stories, prayer requests, and field updates from the people and places we serve.</p>
+        </div>
+        <form class="news-form" onsubmit="event.preventDefault();this.querySelector('button').innerText='Thanks!'">
+          <input type="email" required placeholder="your@email.com" aria-label="Email address">
+          <button type="submit" class="btn primary">Subscribe
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/logo/TSlogo1.jpeg" alt="True Sojourners">
+        <p>Tangible expressions of love in strategic places. Blessing &middot; Empowering &middot; Risking &middot; Partnering.</p>
+      </div>
+      <div>
+        <h4>Our Work</h4>
+        <ul>
+          <li><a href="#areas">Areas of Impact</a></li>
+          <li><a href="#global-impact">Global Impact</a></li>
+          <li><a href="#model">Our Model</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#give">Give</a></li>
+          <li><a href="#involved">Pray / Partner</a></li>
+          <li><a href="#">Careers at Kanad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© True Sojourners. All rights reserved.</span>
+      <span>Serving the Middle East · South Asia · Africa</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    // Hamburger
+    var hb = document.getElementById('hamburger');
+    var mnav = document.getElementById('mobile-nav');
+    if (hb && mnav) {
+      hb.addEventListener('click', function(){
+        var open = hb.getAttribute('aria-expanded') === 'true';
+        hb.setAttribute('aria-expanded', String(!open));
+        mnav.classList.toggle('open', !open);
+      });
+      mnav.addEventListener('click', function(e){
+        if (e.target.tagName === 'A') {
+          hb.setAttribute('aria-expanded','false');
+          mnav.classList.remove('open');
+        }
+      });
+    }
+
+    // FAQ — exclusive accordion
+    var faqList = document.getElementById('faq-list');
+    if (faqList) {
+      var items = faqList.querySelectorAll('details.faq-item');
+      items.forEach(function(d){
+        d.addEventListener('toggle', function(){
+          if (d.open) {
+            items.forEach(function(o){ if (o !== d) o.open = false; });
+          }
+        });
+      });
+    }
+
+    // Header shadow on scroll
+    var hdr = document.querySelector('.site-header');
+    function onScroll(){
+      if (window.scrollY > 10) hdr.style.boxShadow = '0 6px 18px -12px rgba(7,30,30,.35)';
+      else hdr.style.boxShadow = 'none';
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+</script>
+</body>
+</html>
