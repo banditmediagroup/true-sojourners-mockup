@@ -144,15 +144,16 @@
 
   /* Areas of Impact */
   .areas{background:var(--grain) var(--surface-sunken)}
-  .area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-  .area-card{position:relative;min-height:440px;border-radius:var(--radius-md);overflow:hidden;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 26px 28px;box-shadow:var(--shadow-card);isolation:isolate;transition:transform 260ms ease,box-shadow 260ms ease}
+  .area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  @media (max-width:720px){.area-grid{grid-template-columns:1fr}}
+  .area-card{position:relative;min-height:460px;border-radius:var(--radius-md);overflow:hidden;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 32px 32px;box-shadow:var(--shadow-card);isolation:isolate;transition:transform 260ms ease,box-shadow 260ms ease}
   .area-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(7,30,30,.55)}
   .area-card .photo{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 500ms ease;z-index:-2}
   .area-card:hover .photo{transform:scale(1.05)}
   .area-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,43,43,0) 30%,rgba(6,32,67,.6) 60%,rgba(6,32,67,.95) 100%);z-index:-1}
   .area-card .num{font:700 11px/1 var(--font-body);letter-spacing:.3em;color:var(--sunrise-400);margin-bottom:auto;align-self:flex-start;padding:7px 10px;background:rgba(7,30,30,.35);border-radius:4px;backdrop-filter:blur(6px)}
-  .area-card h3{font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.1;margin-top:18px}
-  .area-card p{font-size:13.5px;line-height:1.6;color:var(--parchment-200);margin-top:10px;max-width:280px}
+  .area-card h3{font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1.1;margin-top:18px}
+  .area-card p{font-size:15px;line-height:1.6;color:var(--parchment-200);margin-top:12px;max-width:440px}
 
   /* Global Impact */
   .global{background:var(--surface-blue-deep);color:#fff;overflow:hidden}
@@ -162,8 +163,11 @@
   .places-list{display:flex;flex-direction:column;gap:0;margin-top:24px}
   .place{display:grid;grid-template-columns:14px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-top:1px solid rgba(251,248,242,.14);text-align:left;cursor:pointer;background:none;border-left:none;border-right:none;border-bottom:none;color:inherit;font-family:inherit;transition:padding 200ms ease}
   .place:hover{padding-left:12px}
+  .place.is-selected{padding-left:12px;background:linear-gradient(90deg,rgba(125,196,166,.08),rgba(125,196,166,0) 70%)}
+  .place.is-selected .dot{box-shadow:0 0 0 5px rgba(125,196,166,.38)}
+  .place.is-selected .arrow{opacity:1;transform:translateX(4px)}
   .place:last-child{border-bottom:1px solid rgba(251,248,242,.14)}
-  .place .dot{width:11px;height:11px;border-radius:50%;background:var(--emerald-300);box-shadow:0 0 0 4px rgba(125,196,166,.18)}
+  .place .dot{width:11px;height:11px;border-radius:50%;background:var(--emerald-300);box-shadow:0 0 0 4px rgba(125,196,166,.18);transition:box-shadow 200ms ease}
   .place .label{display:flex;flex-direction:column;gap:4px}
   .place .label .title{font-family:var(--font-display);font-size:24px;line-height:1.15;color:#fff}
   .place .label .place-sub{font-size:12px;letter-spacing:.08em;color:var(--text-inverse-muted);text-transform:uppercase}
@@ -214,7 +218,7 @@
   .timeline-wrap{width:100%;min-width:0}
   .timeline{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:28px}
   .timeline::before{content:'';position:absolute;left:6px;right:6px;top:40px;height:1px;background:var(--sand-500);z-index:0}
-  .timeline::after{content:'';position:absolute;left:6px;top:39px;height:3px;background:var(--ts-blue-700);border-radius:2px;width:calc((100% - 12px) * 0.5);z-index:1}
+  .timeline::after{content:'';position:absolute;left:6px;top:39px;height:3px;background:var(--ts-blue-700);border-radius:2px;width:var(--tl-bar,0);z-index:1;transition:width 160ms ease-out}
   .tl-item{display:grid;grid-template-rows:auto 24px 1fr}
   .tl-year{grid-row:1;align-self:end;padding-bottom:14px;font:700 13px/1.1 var(--font-body);letter-spacing:.04em;color:var(--sand-600)}
   .tl-item.active .tl-year{color:var(--ts-blue-700)}
@@ -244,6 +248,8 @@
 
   /* Giving */
   .give{background:var(--surface-page)}
+  .give.section-pad{padding-bottom:40px}
+  .faq.section-pad{padding-top:64px}
   .give-lead{max-width:760px;display:flex;flex-direction:column;gap:22px;margin-bottom:56px}
   .give-lead h2{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,4.4vw,46px);line-height:1.08;color:var(--text-strong);text-wrap:balance}
   .give-lead p.lede{font-size:17px;line-height:1.55;color:var(--text-body);max-width:620px}
@@ -442,7 +448,7 @@
       <div class="global-grid">
         <div>
           <div class="places-list">
-            <button class="place">
+            <button class="place" data-loc="uae">
               <span class="dot"></span>
               <span class="label">
                 <span class="title">Kanad Hospital</span>
@@ -450,7 +456,7 @@
               </span>
               <span class="arrow">View →</span>
             </button>
-            <button class="place">
+            <button class="place" data-loc="nepal">
               <span class="dot"></span>
               <span class="label">
                 <span class="title">Tikapur Academy</span>
@@ -458,7 +464,7 @@
               </span>
               <span class="arrow">View →</span>
             </button>
-            <button class="place">
+            <button class="place" data-loc="india">
               <span class="dot"></span>
               <span class="label">
                 <span class="title">New Hope Residential</span>
@@ -466,7 +472,7 @@
               </span>
               <span class="arrow">View →</span>
             </button>
-            <button class="place">
+            <button class="place" data-loc="malawi">
               <span class="dot"></span>
               <span class="label">
                 <span class="title">Malawi Initiative</span>
@@ -547,7 +553,7 @@
             <div class="tl-item"><span class="tl-year">1980s</span><span class="tl-dot"></span><span class="tl-label">Friendships formed in the Middle East; the first seeds of long-term partnership.</span></div>
             <div class="tl-item"><span class="tl-year">1998</span><span class="tl-dot"></span><span class="tl-label">Kanad Hospital era begins — serving all who come through the doors.</span></div>
             <div class="tl-item"><span class="tl-year">2008</span><span class="tl-dot"></span><span class="tl-label">Education work takes root in Nepal.</span></div>
-            <div class="tl-item active"><span class="tl-year">2015</span><span class="tl-dot"></span><span class="tl-label">True Sojourners is formally established.</span></div>
+            <div class="tl-item"><span class="tl-year">2015</span><span class="tl-dot"></span><span class="tl-label">True Sojourners is formally established.</span></div>
             <div class="tl-item"><span class="tl-year">2019</span><span class="tl-dot"></span><span class="tl-label">India partnerships deepen; new residential campus opens.</span></div>
             <div class="tl-item"><span class="tl-year">2023</span><span class="tl-dot"></span><span class="tl-label">Malawi initiative launches alongside trusted local leaders.</span></div>
             <div class="tl-item"><span class="tl-year">Today</span><span class="tl-dot"></span><span class="tl-label">Ten+ countries. One model. Still following the friendships.</span></div>
@@ -758,6 +764,45 @@
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
 
+    // Scroll-driven timeline: progress bar grows left→right as the user
+    // scrolls through the section; dots activate as the bar reaches them.
+    var tl = document.querySelector('.timeline');
+    if (tl) {
+      var tlItems = Array.from(tl.querySelectorAll('.tl-item'));
+      function updateTimeline() {
+        // Skip in the vertical-stack layout — the ::after bar isn't drawn there.
+        if (window.innerWidth <= 760) {
+          tl.style.setProperty('--tl-bar','0px');
+          return;
+        }
+        var r = tl.getBoundingClientRect();
+        var vh = window.innerHeight;
+        // Progress goes 0→1 across a band around the timeline entering the viewport.
+        var startY = vh * 0.78;    // when rect.top is here, p = 0
+        var endY   = vh * 0.28;    // when rect.top is here, p = 1
+        var p = (startY - r.top) / (startY - endY);
+        if (p < 0) p = 0;
+        if (p > 1) p = 1;
+        // Measure actual dot center positions relative to the timeline.
+        var tlLeft = r.left;
+        var positions = tlItems.map(function(it){
+          var dot = it.querySelector('.tl-dot');
+          var dr = dot.getBoundingClientRect();
+          return dr.left + dr.width/2 - tlLeft;
+        });
+        var last = positions[positions.length-1] || 0;
+        var barW = p * last;
+        tl.style.setProperty('--tl-bar', barW + 'px');
+        tlItems.forEach(function(item,i){
+          if (positions[i] <= barW + 1) item.classList.add('active');
+          else item.classList.remove('active');
+        });
+      }
+      window.addEventListener('scroll', updateTimeline, {passive:true});
+      window.addEventListener('resize', updateTimeline);
+      updateTimeline();
+    }
+
     // Prevent bare "#" placeholder links from jumping to top. These are
     // mockup CTAs that will point to real pages later (Give modal, /team,
     // /our-story, contact flow, etc.).
@@ -822,9 +867,9 @@
         redraw();
 
         // Drag to rotate
-        var dragging = false, lastInteract = performance.now();
+        var dragging = false, lastInteract = performance.now(), flying = null;
         svg.call(d3.drag()
-          .on('start', function(){ dragging = true; host.classList.add('grabbing'); })
+          .on('start', function(){ dragging = true; host.classList.add('grabbing'); if (flying) { flying.stop(); flying = null; } })
           .on('drag', function(e){
             var k = .28;
             rot[0] += e.dx * k;
@@ -835,11 +880,32 @@
 
         // Auto-rotate when idle
         d3.timer(function(el){
-          if (dragging) return;
+          if (dragging || flying) return;
           if (performance.now() - lastInteract < 2200) return;
           rot[0] += 0.08;
           redraw();
         });
+
+        // Fly-to API — rotate the globe so the target location is centered.
+        window.tsGlobeFlyTo = function(id){
+          var loc = LOCS.find(function(l){return l.id === id;});
+          if (!loc) return;
+          lastInteract = performance.now();
+          var from = rot.slice();
+          var to = [-(loc.lon + 10), -(loc.lat - 8), 0];
+          while (to[0] - from[0] > 180) to[0] -= 360;
+          while (to[0] - from[0] < -180) to[0] += 360;
+          var interp = d3.interpolate(from, to);
+          if (flying) flying.stop();
+          var started = performance.now();
+          flying = d3.timer(function(){
+            var t = Math.min(1, (performance.now() - started) / 1100);
+            var e = d3.easeCubicInOut(t);
+            rot = interp(e);
+            redraw();
+            if (t >= 1) { flying.stop(); flying = null; }
+          });
+        };
       }).catch(function(e){ console.warn('[globe] failed to load world-atlas', e); });
     }
     function waitForD3(){
@@ -847,6 +913,16 @@
       else setTimeout(waitForD3, 80);
     }
     waitForD3();
+
+    // Project list → globe fly-to
+    document.querySelectorAll('.place[data-loc]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-loc');
+        document.querySelectorAll('.place').forEach(function(b){ b.classList.remove('is-selected'); });
+        btn.classList.add('is-selected');
+        if (window.tsGlobeFlyTo) window.tsGlobeFlyTo(id);
+      });
+    });
   })();
 </script>
 </body>
