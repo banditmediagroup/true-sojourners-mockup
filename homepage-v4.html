@@ -85,8 +85,12 @@
   .btn.soft{background:var(--sunrise-400);color:var(--ink-900);border-color:var(--sunrise-400)}
   .btn.soft:hover{background:var(--sunrise-600);color:#fff;border-color:var(--sunrise-600)}
   .btn.sm{padding:10px 16px;font-size:12px}
-  .btn.link{background:transparent;border:none;padding:0;color:var(--text-accent);font-weight:600;font-size:13px;letter-spacing:.08em}
+  .btn.link{display:inline-flex;align-items:center;gap:8px;background:transparent;border:none;padding:0;color:var(--text-accent);font-weight:600;font-size:13px;letter-spacing:.08em;position:relative;line-height:1.2}
+  .btn.link svg{width:16px;height:16px;transition:transform 220ms ease}
+  .btn.link:hover svg{transform:translateX(4px)}
+  .btn.link::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform 240ms ease}
   .btn.link:hover{color:var(--action-primary-hover)}
+  .btn.link:hover::after{transform:scaleX(1)}
 
   /* Header */
   .site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle);transition:background 200ms ease,box-shadow 200ms ease}
@@ -164,14 +168,23 @@
   .place .arrow{font:600 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--emerald-300);opacity:.55;transition:opacity 200ms ease,transform 200ms ease}
   .place:hover .arrow{opacity:1;transform:translateX(4px)}
   .other-work{margin-top:36px;display:flex;flex-direction:column;gap:14px}
-  .other-work .eyebrow{color:var(--ts-blue-300)}
+  .other-work-title{font-family:var(--font-display);font-weight:400;font-size:19px;color:#fff;letter-spacing:.01em}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{padding:8px 14px;border-radius:999px;border:1px solid rgba(251,248,242,.3);background:rgba(251,248,242,.05);color:#fff;font:500 12px/1 var(--font-body);letter-spacing:.06em;cursor:pointer;transition:background 200ms ease,color 200ms ease,border-color 200ms ease}
   .chip:hover{background:var(--parchment-50);color:var(--pine-900);border-color:var(--parchment-50)}
 
-  .globe-panel{display:flex;flex-direction:column;align-items:center;gap:20px}
-  .globe-mock{width:100%;max-width:560px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.15),rgba(10,58,107,.0) 50%),radial-gradient(circle at center,var(--ts-blue-800),var(--ts-blue-950));position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
-  .globe-mock img{width:88%;opacity:.95}
+  .globe-panel{display:flex;flex-direction:column;align-items:center;gap:20px;min-width:0}
+  .globe-mock{width:100%;max-width:520px;aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.14),transparent 55%),radial-gradient(circle at center,var(--ts-blue-700) 0%,var(--ts-blue-900) 65%,var(--ts-blue-950) 100%);box-shadow:inset 0 0 70px rgba(0,0,0,.3),0 20px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
+  .globe-mock svg.wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .globe-mock .meridians{transform-origin:50% 50%;animation:ts-globe-spin 80s linear infinite}
+  @keyframes ts-globe-spin{to{transform:rotate(360deg)}}
+  .globe-pin{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--emerald-300);box-shadow:0 0 0 4px rgba(125,196,166,.28),0 0 16px rgba(125,196,166,.45);transform:translate(-50%,-50%);z-index:2}
+  .globe-pin::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--emerald-300);animation:ts-pin-pulse 2.6s ease-out infinite}
+  .globe-pin:nth-child(2)::after{animation-delay:.6s}
+  .globe-pin:nth-child(3)::after{animation-delay:1.2s}
+  .globe-pin:nth-child(4)::after{animation-delay:1.8s}
+  @keyframes ts-pin-pulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.2);opacity:0}}
+  .globe-pin-label{position:absolute;transform:translate(-50%,-150%);font:600 10px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--parchment-50);white-space:nowrap;opacity:.8;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:2}
   .globe-legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font:500 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-inverse-muted)}
   .globe-legend span{display:inline-flex;gap:8px;align-items:center}
   .globe-legend .l-dot{width:9px;height:9px;border-radius:50%;background:var(--emerald-300)}
@@ -193,8 +206,8 @@
   .story-intro{flex:1 1 320px;display:flex;flex-direction:column;gap:18px;max-width:420px}
   .story-intro h2{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--text-strong);text-wrap:balance}
   .story-intro p{font-size:15px;line-height:1.65}
-  .timeline-wrap{flex:2 1 500px;min-width:0;overflow-x:auto;padding-bottom:12px}
-  .timeline{position:relative;min-width:720px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-top:8px}
+  .timeline-wrap{flex:2 1 480px;min-width:0}
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-top:8px}
   .timeline::before{content:'';position:absolute;left:5px;top:34px;right:5px;height:1px;background:var(--sand-500)}
   .timeline::after{content:'';position:absolute;left:5px;top:33px;height:3px;border-radius:2px;background:var(--ts-blue-700);width:72%}
   .tl-item{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -202,13 +215,27 @@
   .tl-item.active .tl-year{color:var(--ts-blue-700)}
   .tl-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--sand-500);background:var(--parchment-50)}
   .tl-item.active .tl-dot{background:var(--ts-blue-700);border-color:var(--ts-blue-700);box-shadow:0 0 0 4px var(--ts-blue-100)}
-  .tl-label{font-size:11px;line-height:1.45;color:var(--text-body);text-wrap:pretty}
+  .tl-label{font-size:12px;line-height:1.45;color:var(--text-body);text-wrap:pretty}
+  @media (max-width:760px){
+    .timeline-wrap{width:100%}
+    .timeline{grid-template-columns:70px 1fr;gap:0 18px;padding-top:0;padding-left:0}
+    .timeline::before{left:84px;top:8px;bottom:8px;right:auto;width:1px;height:auto}
+    .timeline::after{display:none}
+    .tl-item{display:contents}
+    .tl-item .tl-year{grid-column:1;align-self:center;padding:14px 0;font-size:13px}
+    .tl-item .tl-dot{display:none}
+    .tl-item .tl-label{grid-column:2;position:relative;padding:14px 0 14px 22px;border-top:1px solid var(--border-subtle);font-size:13px;line-height:1.5}
+    .tl-item:first-child .tl-label,.tl-item:first-child .tl-year{border-top:none;padding-top:0}
+    .tl-item .tl-label::before{content:'';position:absolute;left:-4px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--parchment-50);border:1.5px solid var(--sand-500);transform:translateY(-50%)}
+    .tl-item:first-child .tl-label::before{top:12px;transform:none}
+    .tl-item.active .tl-label::before{background:var(--ts-blue-700);border-color:var(--ts-blue-700);box-shadow:0 0 0 4px var(--ts-blue-100)}
+  }
 
   /* People */
   .people{position:relative;min-height:520px;background:url('assets/imagery/india-girls-futbol.jpg') center 42%/cover;display:flex;align-items:center;color:#fff}
   .people::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,32,67,.88) 0%,rgba(11,43,43,.4) 60%,rgba(11,43,43,0) 100%)}
-  .people .container{position:relative;z-index:1;padding-top:72px;padding-bottom:72px}
-  .people .wrap{max-width:400px;display:flex;flex-direction:column;gap:18px}
+  .people .container{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:72px}
+  .people .wrap{max-width:420px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
   .people h2{font-family:var(--font-display);font-weight:400;font-size:38px;line-height:1.08;text-transform:uppercase;letter-spacing:.02em}
   .people p{font-size:14px;line-height:1.6;color:var(--text-inverse-muted)}
 
@@ -221,8 +248,8 @@
   .give-primary{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   .give-primary .btn{padding:18px 30px;font-size:15px}
   .give-primary .by{font-size:13px;color:var(--text-muted)}
-  .give-other{margin-top:8px;display:flex;flex-direction:column;gap:10px;padding-top:28px;border-top:1px solid var(--border-subtle);max-width:520px}
-  .give-other .eyebrow{color:var(--text-muted)}
+  .give-other{margin-top:8px;display:flex;flex-direction:column;gap:12px;padding-top:28px;border-top:1px solid var(--border-subtle);max-width:520px}
+  .give-other-title{font-family:var(--font-display);font-weight:400;font-size:18px;color:var(--text-strong)}
   .give-other ul{list-style:none;display:flex;flex-direction:column;gap:2px}
   .give-other li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;color:var(--text-strong);border-bottom:1px solid var(--border-subtle)}
   .give-other li:last-child{border-bottom:none}
@@ -348,7 +375,6 @@
   <section class="hero" aria-label="Hero">
     <div class="container">
       <div class="hero-wrap">
-        <span class="eyebrow">Rooted in Faith. Built on Relationships.</span>
         <h1>Blessing and Empowering.</h1>
         <p class="hero-sub">Tangible expressions of love in strategic places — alongside trusted local leaders in the Middle East, South Asia, and Africa.</p>
         <div class="hero-actions">
@@ -369,11 +395,12 @@
     <div class="container">
       <div class="section-head">
         <div class="sh-left">
-          <span class="eyebrow">Our Areas of Impact</span>
           <h2>Tangible expressions of love.</h2>
           <p class="sh-body">Four integrated solutions, pursued alongside trusted local leaders — because lasting change happens when healthcare, education, livelihood, and dignity move together.</p>
         </div>
-        <a href="#areas" class="btn link">Explore our work  →</a>
+        <a href="#" class="btn link" aria-label="Explore our work">Explore our work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
       <div class="area-grid">
         <article class="area-card">
@@ -409,14 +436,12 @@
     <div class="container">
       <div class="section-head inv">
         <div class="sh-left">
-          <span class="eyebrow inv">Global Impact</span>
           <h2>To the ends of the earth.</h2>
           <p class="sh-body">Strategic investment in strategic places — more than ten countries across the Middle East, South Asia, and Africa. Some of the most meaningful work happens in places we can't name publicly.</p>
         </div>
       </div>
       <div class="global-grid">
         <div>
-          <span class="eyebrow inv">Current Projects</span>
           <div class="places-list">
             <button class="place">
               <span class="dot"></span>
@@ -452,7 +477,7 @@
             </button>
           </div>
           <div class="other-work">
-            <span class="eyebrow inv">Other Areas of Impact</span>
+            <h3 class="other-work-title">Other areas of impact</h3>
             <div class="chips">
               <button class="chip">Middle East</button>
               <button class="chip">Comoros</button>
@@ -464,7 +489,33 @@
         </div>
         <div class="globe-panel">
           <div class="globe-mock" aria-hidden="true">
-            <img src="assets/logo/TSglobe.jpeg" alt="">
+            <svg class="wire" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <clipPath id="globe-clip"><circle cx="0" cy="0" r="97"/></clipPath>
+              </defs>
+              <g clip-path="url(#globe-clip)">
+                <circle cx="0" cy="0" r="96" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="0.6"/>
+                <ellipse cx="0" cy="-66" rx="72" ry="10" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="0.5"/>
+                <ellipse cx="0" cy="-36" rx="89" ry="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="0.5"/>
+                <ellipse cx="0" cy="0" rx="96" ry="30" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="0.6"/>
+                <ellipse cx="0" cy="36" rx="89" ry="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="0.5"/>
+                <ellipse cx="0" cy="66" rx="72" ry="10" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="0.5"/>
+                <g class="meridians">
+                  <ellipse cx="0" cy="0" rx="18" ry="96" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="0.5"/>
+                  <ellipse cx="0" cy="0" rx="46" ry="96" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="0.5"/>
+                  <ellipse cx="0" cy="0" rx="72" ry="96" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="0.5"/>
+                  <ellipse cx="0" cy="0" rx="92" ry="96" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="0.4"/>
+                </g>
+              </g>
+            </svg>
+            <span class="globe-pin" style="left:62%;top:44%"></span>
+            <span class="globe-pin-label" style="left:62%;top:44%">UAE</span>
+            <span class="globe-pin" style="left:68%;top:48%"></span>
+            <span class="globe-pin-label" style="left:68%;top:48%">Nepal</span>
+            <span class="globe-pin" style="left:65%;top:54%"></span>
+            <span class="globe-pin-label" style="left:65%;top:54%">India</span>
+            <span class="globe-pin" style="left:56%;top:68%"></span>
+            <span class="globe-pin-label" style="left:56%;top:68%">Malawi</span>
           </div>
           <div class="globe-legend">
             <span><span class="l-dot"></span>Current projects</span>
@@ -480,7 +531,6 @@
     <div class="container">
       <div class="section-head">
         <div class="sh-left">
-          <span class="eyebrow">Our Model</span>
           <h2>Blessing. Empowering. Risking. Partnering.</h2>
           <p class="sh-body">Four practices, worked out in every place we serve. This is how we actually do the work.</p>
         </div>
@@ -515,10 +565,11 @@
     <div class="container">
       <div class="story-row">
         <div class="story-intro">
-          <span class="eyebrow">Our Story</span>
           <h2>Rooted in faith. Built on relationships.</h2>
           <p>For decades, God has opened unexpected doors. Each chapter grew from a relationship, a risk worth taking, and a willingness to go where others might not.</p>
-          <div style="display:flex"><a href="#story" class="btn link">Explore our full story  →</a></div>
+          <div style="display:flex"><a href="#" class="btn link" aria-label="Explore our full story">Explore our full story
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a></div>
         </div>
         <div class="timeline-wrap">
           <div class="timeline">
@@ -539,7 +590,6 @@
   <section class="people" aria-label="Our team">
     <div class="container">
       <div class="wrap">
-        <span class="eyebrow inv">Our Team</span>
         <h2>A small team.<br>An outsized reach.</h2>
         <p>Our founders, U.S. staff, and board connect significant resources, people, and relationships to locally led work around the world.</p>
         <div style="display:flex"><a href="#" class="btn inverse sm">Meet our team
@@ -554,7 +604,6 @@
     <div class="container">
       <div class="give-grid">
         <div class="give-main">
-          <span class="eyebrow">Give</span>
           <h2>The simplest way to help is a gift.</h2>
           <p class="lede">Most of our partners give cash — one-time or monthly. It goes directly to the active work: a hospital that sees 250,000+ patients a year, schools that serve 1,300+ students, new work in Malawi.</p>
           <div class="give-primary">
@@ -564,7 +613,7 @@
             <span class="by">Secure · Tax-deductible · One-time or monthly</span>
           </div>
           <div class="give-other">
-            <span class="eyebrow">Other ways to give</span>
+            <h3 class="give-other-title">Other ways to give</h3>
             <ul>
               <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Check by mail</li>
               <li><svg viewBox="0 0 24 24"><path d="M3 3h18v4H3zM3 11h18v10H3z"/></svg>Stock or DAF transfer</li>
@@ -574,7 +623,6 @@
           </div>
         </div>
         <aside class="give-aside">
-          <span class="eyebrow">Prefer a conversation?</span>
           <h3>We'll walk with you personally.</h3>
           <p>For gifts of stock, property, business interests, or anything out of the ordinary — our team will take the time to make it simple. No pressure, no script.</p>
           <div style="display:flex"><a href="#" class="btn blue sm">Start a conversation
@@ -590,7 +638,6 @@
     <div class="container">
       <div class="faq-head">
         <div class="fh-left">
-          <span class="eyebrow">Questions, answered</span>
           <h2>What people usually ask.</h2>
         </div>
       </div>
@@ -628,7 +675,6 @@
     <div class="container">
       <div class="news-row">
         <div class="news-left">
-          <span class="eyebrow">Stay connected</span>
           <h2>Come and see what God has done.</h2>
           <p>Stories, prayer requests, and field updates from the people and places we serve.</p>
         </div>
@@ -726,6 +772,14 @@
     }
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+
+    // Prevent bare "#" placeholder links from jumping to top. These are
+    // mockup CTAs that will point to real pages later (Give modal, /team,
+    // /our-story, contact flow, etc.).
+    document.addEventListener('click', function(e){
+      var a = e.target.closest('a[href="#"]');
+      if (a) { e.preventDefault(); }
+    });
   })();
 </script>
 </body>
