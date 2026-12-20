@@ -92,7 +92,7 @@
   .site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle);transition:background 200ms ease,box-shadow 200ms ease}
   .site-header .inner{display:flex;align-items:center;gap:16px;height:76px;padding:0 var(--container-pad);max-width:var(--container-max);margin:0 auto}
   .logo{display:flex;align-items:center;gap:0;text-decoration:none;flex:0 1 auto;min-width:0;overflow:hidden}
-  .logo img{height:52px;width:auto;display:block;max-width:100%}
+  .logo img{height:52px;width:auto;display:block;max-width:100%;mix-blend-mode:multiply}
   .primary-nav{display:flex;gap:28px;margin-left:auto;align-items:center;flex:0 0 auto}
   .primary-nav a{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-900);padding:6px 0;border-bottom:2px solid transparent;transition:border-color 200ms ease,color 200ms ease}
   .primary-nav a:hover{border-bottom-color:var(--ts-blue-700);color:var(--ts-blue-700)}
@@ -115,7 +115,7 @@
   /* Hero */
   .hero{position:relative;min-height:780px;color:#fff;overflow:hidden;background:url('assets/imagery/hero-nepal-sunrise.jpg') center 60%/cover;margin-top:76px;display:flex;align-items:center;padding:120px 0 140px}
   .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,32,67,.85) 0%,rgba(11,43,43,.55) 55%,rgba(11,43,43,0) 100%)}
-  .hero .container{position:relative;z-index:1}
+  .hero .container{position:relative;z-index:1;width:100%}
   .hero-wrap{max-width:620px;display:flex;flex-direction:column;gap:22px}
   .hero .eyebrow{color:var(--ts-blue-300)}
   .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,8vw,80px);line-height:1.02;text-wrap:balance;color:#fff}
@@ -262,8 +262,10 @@
   footer a{color:var(--text-inverse-muted);font-size:13px}
   footer a:hover{color:#fff}
   footer .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:12px;letter-spacing:.06em;flex-wrap:wrap;gap:16px}
-  footer .foot-brand{display:flex;flex-direction:column;gap:12px}
-  footer .foot-brand img{height:44px;width:auto;filter:brightness(0) invert(1)}
+  footer .foot-brand{display:flex;flex-direction:column;gap:14px}
+  footer .foot-brand .fb-mark{display:flex;align-items:center;gap:12px}
+  footer .foot-brand img{height:40px;width:auto}
+  footer .foot-brand .wordmark{font-family:var(--font-display);font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
   footer .foot-brand p{font-size:13px;line-height:1.6;max-width:260px}
 
   /* Responsive */
@@ -646,7 +648,10 @@
   <div class="container">
     <div class="foot-top">
       <div class="foot-brand">
-        <img src="assets/logo/TSlogo1.jpeg" alt="True Sojourners">
+        <div class="fb-mark">
+          <img src="assets/logo/true-sojourners-globe-white.png" alt="">
+          <span class="wordmark">True Sojourners</span>
+        </div>
         <p>Tangible expressions of love in strategic places. Blessing &middot; Empowering &middot; Risking &middot; Partnering.</p>
       </div>
       <div>
